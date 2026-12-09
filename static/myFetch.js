@@ -16,7 +16,7 @@ async function inviaRichiesta(method, url="", params={}) {
 		// il timeout di default è di diversi minuti
     }
 	
-	if(method=="GET" || method=="DELETE") {
+	if(method=="GET") {
 		// Nelle richieste prive di BODY meglio non inserire il Content-Type
 		// options.headers["Content-Type"]="application/x-www-form-urlencoded"
 		const queryParams = new URLSearchParams();
