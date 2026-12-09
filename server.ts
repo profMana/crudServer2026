@@ -82,14 +82,14 @@ app.use("/", (req, res, next) => {
 });
 
 
-// f - CORS Policy
+/* f - CORS Policy
 const corsOptions = {
     origin: function(origin:any, callback:any) {
           return callback(null, true);
     },
     credentials: true
 };
-app.use("/", cors(corsOptions));
+app.use("/", cors(corsOptions)); */
 
 
 //****************************************************************************//
@@ -247,7 +247,7 @@ app.use(function(req, res){
 });
 
 // gestione degli errori
- app.use((err:any, req:Request, res:Response, next:NextFunction) => {
+ app.use((err:any, req:any, res:any, next:any) => {
     const status = err.status || 500;
     if (status >= 500)
         // scrivo sulla console di errore

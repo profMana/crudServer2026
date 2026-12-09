@@ -4,6 +4,7 @@ const _URL =  "/api/"
 async function inviaRichiesta(method, url="", params={}) {
 	if(url.startsWith("/"))  url = url.substring(1);
 	method = method.toUpperCase()	
+	
 	let options = {
 		"method": method,
 		"headers":{},
@@ -12,18 +13,24 @@ async function inviaRichiesta(method, url="", params={}) {
 		"credentials": "same-origin",    // default
 		"redirect": "follow",            // default
 		"referrerPolicy": "no-referrer", // default no-referrer-when-downgrade
+		// il timeout di default è di diversi minuti
     }
 	
 	if(method=="GET" || method=="DELETE") {
-		options.headers["Content-Type"]="application/x-www-form-urlencoded"
+		// Nelle richieste prive di BODY meglio non inserire il Content-Type
+		// options.headers["Content-Type"]="application/x-www-form-urlencoded"
 		const queryParams = new URLSearchParams();
+		
 		for (let key in params) {
 			let value = params[key];
-			// Notare che i parametri di tipo object vengono serializzati
-			if (value && typeof value === "object")  
-				queryParams.append(key, JSON.stringify(value));
-			else 
-				queryParams.append(key, value);
+			// Gestione degli oggetti nidificati 
+			if (value){
+				if(typeof value === "object") 
+					// Notare che i parametri di tipo object vengono serializzati
+					queryParams.append(key, JSON.stringify(value));
+				else 
+					queryParams.append(key, value);
+			}
 		}
 		if(url.includes("?"))			
 			url += "&"
@@ -57,33 +64,40 @@ async function inviaRichiesta(method, url="", params={}) {
             return {
                 ok: false,
                 status: response.status,
-                err:  text
+                err:  text  // messaggio di errore effettivo inviato dal server
+            }
+        }
+		
+		// Se il body è vuoto
+		if (!text) {
+            return {
+                ok: true,
+                status: response.status,
+                data: {}
             }
         }
 
         // Provo a fare il parse JSON 
-        if (text) {
-            try {
-                let data = JSON.parse(text)
-				return {
-					ok: true,
-					status: response.status,
-					data
-				}
-            } 
-			catch (err) {
-                return {
-                    ok: false,
-                    status: 422,
-                    err: "Response contains invalid JSON"
-                }
-            }
-        }
+		try {
+			let data = JSON.parse(text)
+			return {
+				ok: true,
+				status: response.status,
+				data : data
+			}
+		} 
+		catch (err) {
+			return {
+				ok: false,
+				status: 502,
+				err: "Response contains invalid JSON"
+			}
+		}
     } 
 	catch (err) {
         return {
             ok: false,
-            status: 408,
+            status:0,
             err: "Connection refused or server timeout"
         }
     }

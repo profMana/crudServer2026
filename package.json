@@ -1,5 +1,5 @@
 {
-  "name": "myApp",
+  "name": "crudServer",
   "version": "1.0.0",
   "description": "My App",
    "//": "main : server.ts indica il punto di ingresso dell'applicazione. Serve SOLO nel caso in cui qualcuno importi il ns progetto come dipendenza",
@@ -20,6 +20,7 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "tsx server.ts"
   },
+  "engines": { "node": "24.22.3" },
   "keywords": [
     "Node",
     "Express",

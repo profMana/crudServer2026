@@ -4,7 +4,7 @@ import { MongoClient, Db, ObjectId } from "mongodb";
 // config
 dotenv.config({ path: ".env" });
 const DBNAME = process.env.DBNAME
-const connectionString:string = process.env.connectionStringLocal!;
+const connectionString:string = process.env.connectionStringAtlas!;
 
 
 export interface CustomError extends Error {
