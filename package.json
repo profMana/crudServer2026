@@ -1,0 +1,30 @@
+{
+  "name": "myApp",
+  "version": "1.0.0",
+  "description": "My App",
+   "//": "main : server.ts indica il punto di ingresso dell'applicazione. Serve SOLO nel caso in cui qualcuno importi il ns progetto come dipendenza",
+  "main": "server.ts",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "mongodb": "^7.6.0",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+   "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.5.0"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "tsx server.ts"
+  },
+  "keywords": [
+    "Node",
+    "Express",
+    "Mongo"
+  ],
+  "author": "Roberto Mana",
+  "license": "ISC"
+}

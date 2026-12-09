@@ -1,0 +1,55 @@
+{
+"version": "0.2.0",
+"configurations": [
+	{
+		"console": "integratedTerminal",
+		"internalConsoleOptions": "neverOpen",
+		"name": "tsx watch",
+		"cwd": "${workspaceFolder}",  // current working directory
+		"request": "launch",
+		"restart": true,
+		"runtimeExecutable": "npx",
+		"runtimeArgs": [
+			"tsx",
+			"watch",
+			"--inspect",   
+			"server.ts"
+		],
+		"skipFiles": [
+			"<node_internals>/**"
+		],
+		"type": "node"
+	},
+	{
+		"console": "integratedTerminal",
+		"internalConsoleOptions": "neverOpen",
+		"name": "tsx no-watch",
+		"cwd": "${workspaceFolder}",
+		"request": "launch",
+		"restart": true,
+		"runtimeExecutable": "npx",
+		"runtimeArgs": [
+			"tsx",
+			"server.ts"
+		],
+		"skipFiles": [
+			"<node_internals>/**"
+		],
+		"type": "node"
+	},
+	 
+	{
+		"console": "integratedTerminal",
+		"internalConsoleOptions": "neverOpen",
+		"name": "nodemon",
+		"program": "${workspaceFolder}/server.ts",
+		"request": "launch",
+		"restart": true,
+		"runtimeExecutable": "nodemon",
+		"skipFiles": [
+			"<node_internals>/**"
+		],
+		"type": "node"
+	},
+]
+}
