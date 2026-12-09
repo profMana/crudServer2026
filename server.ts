@@ -82,14 +82,14 @@ app.use("/", (req, res, next) => {
 });
 
 
-/* f - CORS Policy
+// f - CORS Policy
 const corsOptions = {
     origin: function(origin:any, callback:any) {
           return callback(null, true);
     },
     credentials: true
 };
-app.use("/", cors(corsOptions)); */
+app.use("/", cors(corsOptions));  
 
 
 //****************************************************************************//
